@@ -259,6 +259,9 @@ HTML_SAYFA = """
         <div class="panel">
             <h2>55 EMA ve Ichimoku Bulutuna Uzaklık (%)</h2>
             <div class="chart-box"><canvas id="uzaklikChart"></canvas></div>
+            <div style="margin-top: 12px; padding: 10px 12px; background: rgba(255,255,255,0.04); border-left: 3px solid #f59e0b; border-radius: 6px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.45;">
+                <strong>Göstergeleri Nasıl Okumalıyız?</strong> 55 EMA ve Ichimoku bulutu piyasanın <em>denge merkezidir</em>. Fiyat bu ortalamalardan yukarı yönde aşırı uzaklaşırsa (<strong>+%8 ve üzeri</strong>) kâr realizasyonu ve düzeltme riski; aşağı yönde aşırı uzaklaşırsa (<strong>-%10 ve altı</strong>) sert tepki alımı (ortalamaya dönüş) potansiyeli artar.
+            </div>
         </div>
     </section>
 
@@ -337,7 +340,11 @@ HTML_SAYFA = """
                     <td>${item.bulut_alt} - ${item.bulut_ust}</td>
                     <td><span class="status-badge ${macdSinif}">${item.macd_metin}</span></td>
                     <td>${item.hacim}</td>
-                    <td><span class="status-badge ${item.trend_yon}">${item.trend} (${item.trend_detay})</span></td>
+                    <td>
+                        <span class="status-badge ${item.trend_yon}">${item.trend} (${item.trend_detay})</span>
+                        ${item.ema_uzaklik >= 8 ? '<div style="margin-top:4px; font-size:0.72rem; color:#f59e0b; font-weight:600;">⚠️ Ortalamadan Aşırı Uzak (Düzeltme Riski)</div>' : ''}
+                        ${item.ema_uzaklik <= -10 ? '<div style="margin-top:4px; font-size:0.72rem; color:#38bdf8; font-weight:600;">⚡ Aşırı Satım Bölgesi (Tepki Potansiyeli)</div>' : ''}
+                    </td>
                 </tr>
             `;
         });
